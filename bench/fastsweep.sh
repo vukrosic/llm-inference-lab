@@ -49,9 +49,19 @@ launch_wait() {   # args: extra maxlen logfile -> echoes 1 on health, else fail 
     if ! kill -0 $pid 2>/dev/null; then break; fi
     sleep 2
   done
+  # label order matters: OOM wins. vLLM's OOM is itself a ValueError and its
+  # traceback contains 'assert', so check OOM FIRST and stop — otherwise a real
+  # out-of-memory gets mislabeled "unsupported" (the v2 bug, seen on bf16-cudagraph-4k).
   local why="no-health"
-  grep -qa "out of memory\|OutOfMemory\|CUDA out of memory\|Free memory on device" "$log" && why="OOM"
-  grep -qa "ValueError\|Unknown quant\|not supported\|Unsupported\|assert" "$log" && why="unsupported"
+  if grep -qa "out of memory\|OutOfMemory\|CUDA out of memory\|Free memory on device" "$log"; then
+    why="OOM"
+  elif grep -qa "Unknown quant\|not supported\|Unsupported\|NotImplementedError" "$log"; then
+    why="unsupported"
+  elif grep -qa "must match the size of tensor\|size mismatch\|RuntimeError" "$log"; then
+    why="incompatible"
+  elif grep -qa "ValueError\|assert" "$log"; then
+    why="config-error"
+  fi
   echo "$why"
 }
 
