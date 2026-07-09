@@ -1,0 +1,15 @@
+START Thu Jul  9 06:19:08 UTC 2026
+READY ~115s
+===== BENCH =====
+Successful requests:                     200       
+Benchmark duration (s):                  56.14     
+Request throughput (req/s):              3.56      
+Output token throughput (tok/s):         912.00    
+Peak output token throughput (tok/s):    1357.00   
+Total token throughput (tok/s):          1823.99   
+Mean TTFT (ms):                          2636.91   
+Median TTFT (ms):                        1238.01   
+P99 TTFT (ms):                           16758.94  
+Mean TPOT (ms):                          51.99     
+Median TPOT (ms):                        53.00     
+DONE Thu Jul  9 06:22:11 UTC 2026

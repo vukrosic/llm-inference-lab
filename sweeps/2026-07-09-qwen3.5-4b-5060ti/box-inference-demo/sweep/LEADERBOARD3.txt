@@ -1,0 +1,14 @@
+FASTSWEEP3 START Thu Jul  9 07:37:05 UTC 2026
+config                 | single   | med_TPOT | med_TTFT | notes
+-----------------------------------------------------------------
+bnb4-cudagraph         | 70.52    | 10.45    | 49.65    | ok
+bnb4-eager             | 16.98    | 55.68    | 149.60   | ok
+fp8-kvfp8-cg           | 58.93    | 13.60    | 33.29    | ok
+fp8-cudagraph-2k       | 58.26    | 13.62    | 32.49    | ok
+fp8-cudagraph-16k      | 58.34    | 13.62    | 33.15    | ok
+-----------------------------------------------------------------
+champion after v3: bnb4-cudagraph @ 70.52 tok/s single
+NEW WINNER bnb4-cudagraph  args=[--quantization bitsandbytes] maxlen=8192
+NEW WINNER full: single=92.30 tok/s (TPOT 10.53ms)  aggregate(conc64)=777.80 tok/s
+FASTSWEEP3 DONE Thu Jul  9 08:03:36 UTC 2026
+ALLDONE

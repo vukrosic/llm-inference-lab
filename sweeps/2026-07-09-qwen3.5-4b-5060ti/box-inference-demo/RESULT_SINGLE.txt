@@ -1,0 +1,19 @@
+START Thu Jul  9 06:29:21 UTC 2026
+=== A: EAGER, single-stream (conc 1) ===
+Output token throughput (tok/s):         27.16     
+Peak output token throughput (tok/s):    29.00     
+Mean TTFT (ms):                          243.77    
+Median TTFT (ms):                        96.60     
+Mean TPOT (ms):                          36.01     
+Median TPOT (ms):                        35.97     
+=== B: FAILED to boot (likely OOM); tail: ===
+(APIServer pid=11023)          ^^^^^^^^^^^^^^^^^^^^
+(APIServer pid=11023)   File "/venv/main/lib/python3.12/contextlib.py", line 144, in __exit__
+(APIServer pid=11023)     next(self.gen)
+(APIServer pid=11023)   File "/venv/main/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1213, in launch_core_engines
+(APIServer pid=11023)     wait_for_engine_startup(
+(APIServer pid=11023)   File "/venv/main/lib/python3.12/site-packages/vllm/v1/engine/utils.py", line 1272, in wait_for_engine_startup
+(APIServer pid=11023)     raise RuntimeError(
+(APIServer pid=11023) RuntimeError: Engine core initialization failed. See root cause above. Failed core proc(s): {}
+--- restoring eager server ---
+DONE Thu Jul  9 06:40:55 UTC 2026

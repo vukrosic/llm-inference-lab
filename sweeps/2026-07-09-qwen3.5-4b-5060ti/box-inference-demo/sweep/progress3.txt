@@ -1,0 +1,5 @@
+### bnb4-cudagraph START Thu Jul  9 07:37:05 UTC 2026
+### bnb4-eager START Thu Jul  9 07:41:12 UTC 2026
+### fp8-kvfp8-cg START Thu Jul  9 07:44:24 UTC 2026
+### fp8-cudagraph-2k START Thu Jul  9 07:49:40 UTC 2026
+### fp8-cudagraph-16k START Thu Jul  9 07:54:13 UTC 2026
