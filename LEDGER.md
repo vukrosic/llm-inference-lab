@@ -10,3 +10,8 @@
 | 2026-07-09 | 5060Ti 16GB | Qwen3.5-4B | fp8 eager (no graphs) | 21.5 tok/s single | SLOWER than bf16 eager — fp8 alone is a tax, not a speedup |
 | 2026-07-09 | 5060Ti 16GB | Qwen3.5-4B | bf16 + CUDA graphs @4k | OOM (378MiB free) | graphs need the fp8 weight cut to fit on 16GB |
 | 2026-07-09 | 5060Ti 16GB | Qwen3.5-4B | fp8 + spec-decode (0.8B draft) | incompatible | draft/target embed dim mismatch (1024 vs 2560), not a flag |
+| 2026-07-09 | 5060Ti 16GB | Qwen3.5-4B | **bnb 4-bit (NF4) + CUDA graphs** | **92.3 tok/s single (3.4x)**, agg 778, TPOT 10.5ms | latency winner; 4-bit weights fastest at batch1; needs graphs |
+| 2026-07-09 | 5060Ti 16GB | Qwen3.5-4B | bnb 4-bit, no graphs | 17.0 tok/s single | worst config — bnb win depends entirely on CUDA graphs |
+| 2026-07-09 | 5060Ti 16GB | Qwen3.5-4B | fp8 + fp8 KV cache | 58.9 tok/s single (= fp8 alone) | null: KV dtype is a fit knob, not a single-stream speed knob |
+| 2026-07-09 | 5060Ti 16GB | Qwen3.5-4B | fp8 + graphs @ 2k / 16k ctx | 58.3 / 58.3 tok/s | null: max-model-len has ~zero effect on single-stream speed |
+| 2026-07-09 | 5060Ti 16GB | Qwen3.5-4B | **FORK** | latency=bnb4 92.3 tok/s vs throughput=fp8 1410 agg | quant that wins single-stream loses aggregate; pick per workload |
