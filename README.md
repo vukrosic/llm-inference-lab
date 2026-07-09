@@ -23,6 +23,7 @@ The 4B "should" fit in 8 GB of weights but **OOMs on default vLLM** on 16 GB —
 ## Repo layout
 
 - **[LEADERBOARD.md](LEADERBOARD.md)** — the live table: config → single-stream tok/s, TPOT, TTFT, aggregate. One row per technique.
+- **[ROADMAP.md](ROADMAP.md)** — the full method space (quant, prefix caching, spec-decode, parallelism, engine choice) and the priority order, framed for enterprise local inference.
 - **[RUNBOOK.md](RUNBOOK.md)** — how to benchmark on a flaky rented GPU box without losing your mind: SSH multiplexing, killing leaked GPU workers, 16GB fit flags. The operational lessons.
 - **[bench/](bench/)** — the harnesses. `fastsweep.sh` (multi-config single-stream sweep + leaderboard), `serve-*.sh` (reproducible serve commands).
 - **[reports/](reports/)** — per-(model, GPU) writeups. Each is both the research artifact and a deployment reference.
